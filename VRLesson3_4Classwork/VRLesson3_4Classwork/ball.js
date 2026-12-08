@@ -11,7 +11,7 @@ class Ball{
     this.obj.setAttribute("clickable","");
     // Challenge 6: Add the event listener to make the ball disappear and increase the score
      this.obj.addEventListener("click", function(){
-      s++;
+
       this.remove();
     })
 
