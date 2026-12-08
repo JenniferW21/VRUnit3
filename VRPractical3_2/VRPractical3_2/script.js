@@ -3,7 +3,7 @@ let scene, snowflakes = [ ], snowmen = [ ];
 
 
 window.addEventListener("DOMContentLoaded",function() {
-  scene = document.querySelector("a-scene")
+  scene = document.querySelector("a-scene");
   for(let i = 0; i < 100; i++){
     let s = new Snowman(rnd(-50,50), rnd(-50, 50));
     snowmen.push(s);

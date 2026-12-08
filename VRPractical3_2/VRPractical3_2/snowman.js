@@ -2,12 +2,9 @@ class Snowman{
   constructor(x,z){
     this.a = 0;
     this.da = 1;
-    this.x = x;
-    this.z = z;
-    this.flag = false;
+    this.flag = true;
     
     this.obj = document.createElement("a-entity");
-    this.obj.setAttribute("interact","");
     
     for(let i = 0; i < 3; i++){
       let body = document.createElement("a-sphere");
@@ -29,7 +26,8 @@ class Snowman{
     nose.setAttribute("radius-top",0.01);
     nose.setAttribute("color","tomato");
     nose.setAttribute("height",0.5);
-    this.obj.append(nose)
+    this.obj.append(nose);
+
     for(let i = 0; i < 2; i++){
       let arm = document.createElement("a-cylinder");
       arm.setAttribute("position",{x:-1.25 + 2 * i,y:2.75,z:0.5});
@@ -37,7 +35,7 @@ class Snowman{
       arm.setAttribute("radius",0.15);
       arm.setAttribute("color","#A52A2A")
       arm.setAttribute("height",2);
-      this.obj.append(arm)
+      this.obj.append(arm);
     }
     this.obj.setAttribute("position",{x:x,y:0,z:z});
     scene.append(this.obj);
