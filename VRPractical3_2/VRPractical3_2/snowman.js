@@ -2,8 +2,13 @@ class Snowman{
   constructor(x,z){
     this.a = 0;
     this.da = 1;
+    this.x = x;
+    this.z = z;
+    this.flag = false;
     
-    this.obj = document.createElement("a-entity")
+    this.obj = document.createElement("a-entity");
+    this.obj.setAttribute("interact","");
+    
     for(let i = 0; i < 3; i++){
       let body = document.createElement("a-sphere");
       body.setAttribute("position",{x:0,y:0.5 + 1.5 * i,z:0});
@@ -36,9 +41,21 @@ class Snowman{
     }
     this.obj.setAttribute("position",{x:x,y:0,z:z});
     scene.append(this.obj);
+
+    this.obj.addEventListener("mouseenter",()=>{
+      this.flag = false;
+    })
+    this.obj.addEventListener("mouseleave",()=>{
+      this.flag = true;
+    })
+
   }
+ 
+
   spin(){
-    this.a += this.da;
-    this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
+    if(this.flag){
+      this.a += this.da;
+      this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
+    }
   }
 }
