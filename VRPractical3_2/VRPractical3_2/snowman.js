@@ -8,6 +8,7 @@ class Snowman{
     
     for(let i = 0; i < 3; i++){
       let body = document.createElement("a-sphere");
+      body.setAttribute("interact", "");
       body.setAttribute("position",{x:0,y:0.5 + 1.5 * i,z:0});
       body.setAttribute("radius",1.25 - 0.20 * i);
       this.obj.append(body)
@@ -36,16 +37,21 @@ class Snowman{
       arm.setAttribute("color","#A52A2A")
       arm.setAttribute("height",2);
       this.obj.append(arm);
+      
     }
     this.obj.setAttribute("position",{x:x,y:0,z:z});
+    
     scene.append(this.obj);
 
-    this.obj.addEventListener("mouseenter",()=>{
-      this.flag = false;
-    })
-    this.obj.addEventListener("mouseleave",()=>{
-      this.flag = true;
-    })
+    this.obj.addEventListener("mouseenter", () => {
+        console.log("ENTER");
+        this.flag = false;
+    });
+
+    this.obj.addEventListener("mouseleave", () => {
+        console.log("LEAVE");
+        this.flag = true;
+    });
 
   }
  
