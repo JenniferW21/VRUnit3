@@ -41,4 +41,12 @@ class Coin{
     this.a += this.da;
     this.obj.setAttribute("rotation",{x:0, y:this.a, z:0});
   }
+
+  shrink(){
+    if( this.shot && this.s > 0){
+      this.s += this.ds;
+      this.obj.setAttribute("scale",{x:this.s,y:this.s,z:this.s});
+    }
+  }
+  
 }

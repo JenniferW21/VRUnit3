@@ -57,27 +57,30 @@ window.addEventListener("DOMContentLoaded",function() {
         let coin = new Coin(c,1,r)
         coins.push(coin);
       }
-      else if(cols[c] == "d"){
-        let door = new Door(c,1,r);
-        doors.push(door)
-      }
+      // else if(cols[c] == "d"){
+      //   let door = new Door(c,1,r);
+      //   doors.push(door)
+      // }
     }
 
   }
 
-  window.onclick = ()=>{
-    dart = new Dart();
-  } 
+  // window.onclick = ()=>{
+  //   dart = new Dart();
+  // } 
 
   setTimeout(loop,100);
 })
 
 function loop(){
-  for(let coin of coins){
+  for(coin of coins){
+    if(distance(coin.obj, camera) < 1.7){
+      coin.shrink = true;
+    }
     coin.float();
     coin.spin();
   }
-  
+
   for(let door of doors){
       if(dart && distance(door.obj,dart.obj) < 1){
           door.shot = true;
