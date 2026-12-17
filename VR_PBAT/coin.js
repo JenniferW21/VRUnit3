@@ -6,6 +6,9 @@ class Coin{
     this.dy = 0.01;
     this.a = 0 ;
     this.da = 0.7;
+    this.s = 1;
+    this.ds = -0.07;
+    this.shot=false;
 
     this.obj = document.createElement("a-entity");
     this.obj.setAttribute("position", {x: this.x, y: this.y, z: this.z});

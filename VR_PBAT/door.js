@@ -2,22 +2,28 @@ class Door{
   constructor(x,y,z){
     this.x = x;
     this.y = y;
-    this.z = y;
+    this.z = z;
     this.a = 0;
-    this.da = -1;
+    this.da = -3;
+    this.shot=false;
     
     this.obj = document.createElement("a-entity");
-    this.obj.setAttribute("color","cyan");
-    this.obj.setAttribute("src","#brick");
-    this.obj.setAttribute("height","4");
-    this.obj.setAttribute("position",{x:x,y:y,z:z});
-    scene.append(this.obj);
+    this.obj.setAttribute("position",{x:x,y:0,z:z});
+
+    let door = document.createElement("a-box");
+      door.setAttribute("src","#brick");
+      door.setAttribute("height",3);
+      door.setAttribute("depth",0.2);
+      door.setAttribute("position","0 1.5 0");
+      this.obj.append(door);
+
+      scene.append(this.obj);
 
   }
   open(){
-  if( this.a >90 ){
+  if( this.shot && this.a>-90 ){
     this.a += this.da;
-    this.obj.setAttribute("rotation",{x:this.a, y:1, z: 0});
+    this.obj.setAttribute("rotation",{x:this.a, y:0, z: 0});
     }
   }
 }
