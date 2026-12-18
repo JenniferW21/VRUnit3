@@ -4,7 +4,7 @@ class Door{
     this.y = y;
     this.z = z;
     this.a = 0;
-    this.da = -3;
+    this.da = -2;
     this.shot=false;
     
     this.obj = document.createElement("a-entity");

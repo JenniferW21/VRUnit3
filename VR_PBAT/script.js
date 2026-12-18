@@ -43,7 +43,7 @@ let maze = [
 "x-c------------------------------------x",
 "x-c------------------------------------x",
 "x-c------------------------------------x",
-"x---xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+"xdddxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
 ];
 
 let scene, camera, coins=[], doors =[], dart;
@@ -83,7 +83,7 @@ window.addEventListener("DOMContentLoaded",function() {
 function loop(){
   for(coin of coins){
     if(distance(coin.obj, camera) < 1){
-      coin.shot = true;
+      coin.collide = true;
     }
     coin.float();
     coin.spin();

@@ -8,7 +8,7 @@ class Coin{
     this.da = 0.7;
     this.s = 1;
     this.ds = -0.07;
-    this.shot=false;
+    this.collide=false;
 
     this.obj = document.createElement("a-entity");
     this.obj.setAttribute("position", {x: this.x, y: this.y, z: this.z});
@@ -46,7 +46,7 @@ class Coin{
   }
 
   shrink(){
-    if( this.shot && this.s > 0){
+    if( this.collide && this.s > 0){
       this.s += this.ds;
       this.obj.setAttribute("scale",{x:this.s,y:this.s,z:this.s});
     }
